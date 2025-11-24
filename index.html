@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Volcans - Géants de Feu de Notre Planète</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        .title-bar {
+            background: linear-gradient(90deg, #e05d44 0%, #8a2a12 100%);
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .top-navigation {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #e05d44;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-btn:hover {
+            background-color: #c44c36;
+            transform: scale(1.1);
+        }
+        
+        .slide-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .top-slide-indicator {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .overlay {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 100%);
+        }
+        
+        .title-text {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .subtitle-text {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .term-card, .part-card, .boundary-card, .zone-card, .benefit-card, .danger-card, .volcano-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .term-card:hover, .part-card:hover, .boundary-card:hover, .zone-card:hover, .benefit-card:hover, .danger-card:hover, .volcano-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .fact-item {
+            position: relative;
+            padding-left: 28px;
+        }
+        
+        .fact-item i {
+            position: absolute;
+            left: 0;
+            top: 4px;
+        }
+        
+        .effusif-icon {
+            color: #e63946;
+        }
+        
+        .explosif-icon {
+            color: #6c757d;
+        }
+        
+        .rouges {
+            background-color: rgba(230, 57, 70, 0.1);
+            border-left: 4px solid #e63946;
+        }
+        
+        .gris {
+            background-color: rgba(108, 117, 125, 0.1);
+            border-left: 4px solid #6c757d;
+        }
+        
+        .comparison-table th {
+            font-weight: 600;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        
+        .comparison-table td, .comparison-table th {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .icon-container {
+            height: 60px;
+            width: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .volcano-image {
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-container {
+            position: relative;
+            border-radius: 0.5rem;
+        }
+        
+        .image-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,0.7) 100%);
+        }
+        
+        .danger-tag {
+            transition: all 0.3s ease;
+        }
+        
+        .danger-tag:hover {
+            transform: scale(1.05);
+        }
+        
+        .monitoring-card {
+            transition: all 0.3s ease;
+        }
+        
+        .monitoring-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .slide-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .slide-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slide-dot.active {
+            background-color: #e05d44;
+            transform: scale(1.2);
+        }
+        
+        .slide-dot:hover {
+            background-color: #e05d44;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation en haut -->
+    <div class="top-navigation">
+        <div class="nav-btn" id="top-prev-btn">
+            <i class="fas fa-chevron-up"></i>
+        </div>
+        <div class="nav-btn" id="top-next-btn">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </div>
+    
+    <!-- Indicateur de diapositive en haut -->
+    <div class="top-slide-indicator">
+        <span id="top-current-slide">1</span> / <span id="top-total-slides">12</span>
+    </div>
+    
+    <!-- Navigation par points en bas -->
+    <div class="slide-nav" id="slide-dots">
+        <!-- Les points seront générés par JavaScript -->
+    </div>
+
+    <!-- Slide 1: Page de titre -->
+    <div class="slide active" id="slide1">
+        <div class="absolute inset-0 w-full h-full">
+            <img alt="Éruption volcanique nocturne" class="w-full h-full object-cover" src="https://picture-search.skywork.ai/aippt/image/sheet/d3df46f029594c54b0269a7ea4fce00e.jpg">
+        </div>
+        
+        <div class="overlay absolute inset-0 flex flex-col justify-center items-center p-16">
+            <div class="text-center z-10">
+                <div class="mb-6">
+                    <i class="fas fa-fire text-orange-500 text-6xl animate-pulse"></i>
+                </div>
+                
+                <h1 class="title-text text-6xl font-bold text-white mb-6">Les Volcans</h1>
+                <h2 class="title-text text-4xl font-semibold text-orange-400 mb-10">Géants de Feu de Notre Planète</h2>
+                
+                <p class="subtitle-text text-xl text-gray-200 mb-12 max-w-3xl">
+                    Une exploration de la puissance et de la beauté destructrice de ces phénomènes naturels
+                </p>
+                
+                <div class="w-24 h-1 bg-orange-500 mx-auto mb-12"></div>
+                
+                <div class="flex justify-between items-center w-full">
+                    <div class="text-gray-300 text-lg">
+                        <i class="far fa-calendar-alt mr-2"></i> 25 novembre 2025
+                    </div>
+                    <div class="text-gray-300 text-lg">
+                        <i class="far fa-user mr-2"></i> Présenté par: [Nom de l'enseignant/e]
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-8 w-full flex justify-center">
+                <div class="flex space-x-3">
+                    <div class="w-3 h-3 bg-orange-500 rounded-full animate-ping"></div>
+                    <div class="w-3 h-3 bg-orange-400 rounded-full animate-ping delay-100"></div>
+                    <div class="w-3 h-3 bg-orange-300 rounded-full animate-ping delay-200"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Qu'est-ce qu'un volcan ? -->
+    <div class="slide bg-gray-50" id="slide2">
+        <div class="title-bar py-4 px-10 text-white">
+            <h1 class="text-3xl font-bold">Qu'est-ce qu'un volcan ?</h1>
+        </div>
+        
+        <div class="p-10">
+            <div class="mb-8 bg-white rounded-lg p-6 shadow-md">
+                <div class="flex items-start">
+                    <div class="mr-4 text-orange-500 text-4xl">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-semibold mb-3 text-gray-800">Définition</h2>
+                        <p class="text-lg text-gray-700">
+                            Un <span class="font-bold text-orange-600">volcan</span> est une ouverture dans la croûte terrestre (la couche extérieure solide de notre planète) par laquelle s'échappent des matériaux très chauds provenant de l'intérieur de la Terre.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 class="text-2xl font-semibold mb-4 text-gray-800">Termes clés à retenir</h2>
+            <div class="grid grid-cols-2 gap-6">
+                <!-- Magma -->
+                <div class="term-card bg-white rounded-lg p-4 shadow-md border-l-4 border-orange-500">
+                    <div class="flex items-center">
+                        <div class="icon-container bg-orange-100 rounded-full mr-4">
+                            <i class="fas fa-fire text-orange-500 text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-orange-600">Magma</h3>
+                            <p class="text-gray-700">
+                                Roche en fusion très chaude qui se trouve sous la surface de la Terre, dans le manteau ou dans des réservoirs appelés chambres magmatiques. Il contient aussi des gaz dissous.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lave -->
+                <div class="term-card bg-white rounded-lg p-4 shadow-md border-l-4 border-red-500">
+                    <div class="flex items-center">
+                        <div class="icon-container bg-red-100 rounded-full mr-4">
+                            <i class="fas fa-water text-red-500 text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-red-600">Lave</h3>
+                            <p class="text-gray-700">
+                                Magma qui a atteint la surface de la Terre et qui a perdu une partie de ses gaz. Elle s'écoule sur les pentes du volcan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cratère -->
+                <div class="term-card bg-white rounded-lg p-4 shadow-md border-l-4 border-gray-700">
+                    <div class="flex items-center">
+                        <div class="icon-container bg-gray-100 rounded-full mr-4">
+                            <i class="fas fa-circle-notch text-gray-700 text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800">Cratère</h3>
+                            <p class="text-gray-700">
+                                L'ouverture en forme de cuvette, généralement au sommet du volcan, par laquelle les matériaux sont expulsés.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cheminée volcanique -->
+                <div class="term-card bg-white rounded-lg p-4 shadow-md border-l-4 border-yellow-500">
+                    <div class="flex items-center">
+                        <div class="icon-container bg-yellow-100 rounded-full mr-4">
+                            <i class="fas fa-sort-amount-up text-yellow-500 text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-yellow-600">Cheminée volcanique</h3>
+                            <p class="text-gray-700">
+                                Le conduit par lequel le magma remonte de la chambre magmatique vers le cratère.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Structure d'un volcan -->
+    <div class="slide bg-gray-50" id="slide3">
+        <div class="title-bar py-4 px-10 text-white">
+            <h1 class="text-3xl font-bold">Structure d'un volcan</h1>
+        </div>
+        
+        <div class="p-6 grid grid-cols-3 gap-6">
+            <!-- Left Column - Image -->
+            <div class="col-span-1">
+                <img alt="Volcan Parícutin" class="volcano-image w-full h-auto mb-4" src="https://picture-search.skywork.ai/aippt/image/sheet/963ff1c67b355deff7a043952ab74c62.jpg">
+                <div class="bg-white p-4 rounded-lg shadow-md">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Le Parícutin, Mexique</h3>
+                    <p class="text-sm text-gray-600">Un volcan jeune et bien conservé qui nous permet d'étudier sa structure en détail.</p>
+                </div>
+            </div>
+            
+            <!-- Right Column - Volcano Parts -->
+            <div class="col-span-2 grid grid-cols-2 gap-4">
+                <!-- Chamber magmatique -->
+                <div class="part-card bg-white rounded-lg p-4 shadow-md border-l-4 border-orange-500">
+                    <div class="flex items-start">
+                        <div class="icon-container bg-orange-100 rounded-full mr-3 flex-shrink-0">
+                            <i class="fas fa-circle text-orange-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-orange-600">Chambre magmatique</h3>
+                            <p class="text-gray-700 text-sm">
+                                Grand réservoir souterrain où le magma s'accumule avant de remonter. Elle se situe entre 10 et 50 kilomètres de profondeur.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cheminée volcanique -->
+                <div class="part-card bg-white rounded-lg p-4 shadow-md border-l-4 border-yellow-500">
+                    <div class="flex items-start">
+                        <div class="icon-container bg-yellow-100 rounded-full mr-3 flex-shrink-0">
+                            <i class="fas fa-sort-amount-up text-yellow-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-yellow-600">Cheminée volcanique</h3>
+                            <p class="text-gray-700 text-sm">
+                                Le "tuyau" principal qui relie la chambre magmatique au cratère, permettant au magma de monter.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cône volcanique -->
+                <div class="part-card bg-white rounded-lg p-4 shadow-md border-l-4 border-red-500">
+                    <div class="flex items-start">
+                        <div class="icon-container bg-red-100 rounded-full mr-3 flex-shrink-0">
+                            <i class="fas fa-mountain text-red-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-red-600">Cône volcanique</h3>
+                            <p class="text-gray-700 text-sm">
+                                La montagne que nous voyons. Elle est construite au fil du temps par l'accumulation des couches de lave refroidie, de cendres et de roches projetées lors des éruptions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cratère -->
+                <div class="part-card bg-white rounded-lg p-4 shadow-md border-l-4 border-gray-700">
+                    <div class="flex items-start">
+                        <div class="icon-container bg-gray-100 rounded-full mr-3 flex-shrink-0">
+                            <i class="fas fa-circle-notch text-gray-700"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800">Cratère</h3>
+                            <p class="text-gray-700 text-sm">
+                                Situé au sommet du cône, c'est l'ouverture par laquelle la lave, les gaz et les cendres sont expulsés.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cheminées secondaires -->
+                <div class="part-card bg-white rounded-lg p-4 shadow-md border-l-4 border-blue-500 col-span-2">
+                    <div class="flex items-start">
+                        <div class="icon-container bg-blue-100 rounded-full mr-3 flex-shrink-0">
+                            <i class="fas fa-project-diagram text-blue-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-blue-600">Cheminées secondaires</h3>
+                            <p class="text-gray-700 text-sm">
+                                Parfois, le magma peut aussi s'échapper par des conduits plus petits sur les flancs du volcan, formant des cheminées secondaires.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Comment naissent les volcans ? -->
+    <div class="slide bg-gray-50" id="slide4">
+        <div class="title-bar py-4 px-10 text-white">
+            <h1 class="text-3xl font-bold">Comment naissent les volcans ?</h1>
+        </div>
+        
+        <div class="p-10">
+            <div class="mb-8 bg-white rounded-lg p-6 shadow-md">
+                <div class="flex items-start">
+                    <div class="mr-4 text-orange-500 text-4xl">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-semibold mb-3 text-gray-800">Le moteur : la tectonique des plaques</h2>
+                        <p class="text-lg text-gray-700">
+                            La surface de notre planète est divisée en de grandes pièces appelées <span class="font-bold text-orange-600">plaques tectoniques</span> qui se déplacent très lentement. Leur mouvement est le principal moteur de la formation des volcans.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Plate Boundaries and Volcanoes -->
+            <div class="grid grid-cols-3 gap-6">
+                <!-- Subduction Zones -->
+                <div class="boundary-card bg-white rounded-lg p-5 shadow-md border-t-4 border-orange-500">
+                    <div class="flex flex-col items-center mb-4">
+                        <div class="icon-container bg-orange-100 rounded-full mb-3">
+                            <i class="fas fa-compress-alt text-orange-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-orange-600">Zones de subduction</h3>
+                    </div>
+                    <p class="text-gray-700">
+                        Une plaque océanique (plus dense) glisse sous une autre plaque. Cette plaque emporte de l'eau qui, sous l'effet de la chaleur et de la pression, s'échappe et abaisse le point de fusion des roches du manteau, créant du magma.
+                    </p>
+                    <div class="mt-3 text-sm text-gray-600 italic">
+                        Exemple : Ceinture de Feu du Pacifique (Japon, Andes)
+                    </div>
+                </div>
+                
+                <!-- Divergence Zones -->
+                <div class="boundary-card bg-white rounded-lg p-5 shadow-md border-t-4 border-blue-500">
+                    <div class="flex flex-col items-center mb-4">
+                        <div class="icon-container bg-blue-100 rounded-full mb-3">
+                            <i class="fas fa-expand-alt text-blue-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-600">Zones de divergence</h3>
+                    </div>
+                    <p class="text-gray-700">
+                        Deux plaques s'éloignent l'une de l'autre, amincissant la croûte terrestre. La diminution de la pression permet aux roches du manteau de fondre partiellement et de former du magma.
+                    </p>
+                    <div class="mt-3 text-sm text-gray-600 italic">
+                        Exemple : Dorsales océaniques, Islande
+                    </div>
+                </div>
+                
+                <!-- Hot Spots -->
+                <div class="boundary-card bg-white rounded-lg p-5 shadow-md border-t-4 border-red-500">
+                    <div class="flex flex-col items-center mb-4">
+                        <div class="icon-container bg-red-100 rounded-full mb-3">
+                            <i class="fas fa-temperature-high text-red-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-red-600">Points chauds</h3>
+                    </div>
+                    <p class="text-gray-700">
+                        Certains volcans se forment au milieu d'une plaque tectonique. Ils sont alimentés par un "panache mantellique", une colonne de roche très chaude qui remonte des profondeurs du manteau.
+                    </p>
+                    <div class="mt-3 text-sm text-gray-600 italic">
+                        Exemple : Archipel d'Hawaï
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Où se forment les volcans ? -->
+    <div class="slide bg-gray-50" id="slide5">
+        <div class="title-bar py-4 px-10 text-white">
+            <h1 class="text-3xl font-bold">Où se forment les volcans ?</h1>
+        </div>
+        
+        <div class="p-8">
+            <div class="grid grid-cols-3 gap-6">
+                <!-- Zone de Subduction -->
+                <div class="zone-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="bg-orange-600 py-3 px-4">
+                        <h2 class="text-2xl font-semibold text-white flex items-center">
+                            <i class="fas fa-compress-alt mr-3"></i>
+                            Zone de Subduction
+                        </h2>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-center mb-4">
+                            <div class="icon-container bg-orange-100 rounded-full">
+                                <i class="fas fa-layer-group text-orange-600 text-3xl"></i>
+                            </div>
+                        </div>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                                <span>Une plaque océanique (plus dense) glisse sous une autre plaque</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                                <span>L'eau emportée plonge dans le manteau, abaissant le point de fusion</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                                <span>Création de magma qui forme des chaînes de volcans</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-orange-500 mt-1 mr-2"></i>
+                                <span>Exemple : Ceinture de Feu du Pacifique (Japon, Andes)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Zone de Divergence -->
+                <div class="zone-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="bg-blue-600 py-3 px-4">
+                        <h2 class="text-2xl font-semibold text-white flex items-center">
+                            <i class="fas fa-expand-alt mr-3"></i>
+                            Zone de Divergence
+                        </h2>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-center mb-4">
+                            <div class="icon-container bg-blue-100 rounded-full">
+                                <i class="fas fa-grip-lines text-blue-600 text-3xl"></i>
+                            </div>
+                        </div>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-blue-500 mt-1 mr-2"></i>
+                                <span>Deux plaques s'éloignent l'une de l'autre</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-blue-500 mt-1 mr-2"></i>
+                                <span>Amincissement de la croûte terrestre</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-blue-500 mt-1 mr-2"></i>
+                                <span>Diminution de la pression permet au manteau de fondre</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-blue-500 mt-1 mr-2"></i>
+                                <span>Exemple : Islande (dorsale océanique à la surface)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Points Chauds -->
+                <div class="zone-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="bg-red-600 py-3 px-4">
+                        <h2 class="text-2xl font-semibold text-white flex items-center">
+                            <i class="fas fa-fire-alt mr-3"></i>
+                            Point Chaud
+                        </h2>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-center mb-4">
+                            <div class="icon-container bg-red-100 rounded-full">
+                                <i class="fas fa-temperature-high text-red-600 text-3xl"></i>
+                            </div>
+                        </div>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-red-500 mt-1 mr-2"></i>
+                                <span>Volcans loin des limites de plaques</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-red-500 mt-1 mr-2"></i>
+                                <span>Alimentés par un "panache mantellique" chaud</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-red-500 mt-1 mr-2"></i>
+                                <span>Plaque qui se déplace au-dessus d'un point chaud fixe</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-red-500 mt-1 mr-2"></i>
+                                <span>Exemple : Archipel d'Hawaï</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer with Simple Diagram -->
+            <div class="mt-6 flex justify-center">
+                <div class="bg-white rounded-lg p-3 shadow-md">
+                    <p class="text-center text-gray-600 font-semibold">
+                        <i class="fas fa-globe-americas text-blue-500 mr-2"></i>
+                        La majorité des volcans se forment aux frontières des plaques tectoniques
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Les volcans effusifs (rouges) -->
+    <div class="slide bg-gray-50" id="slide6">
+        <div class="title-bar py-4 px-10 text-white">
+            <h1 class="text-3xl font-bold">Les volcans effusifs (rouges)</h1>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-6 p-8">
+            <!-- Left Column - Characteristics -->
+            <div class="space-y-6">
+                <!-- Introduction -->
+                <div class="bg-white rounded-lg p-5 shadow-md border-l-4 border-red-500">
+                    <div class="flex items-start">
+                        <div class="mr-4 text-red-500 text-3xl">
+                            <i class="fas fa-fire-alt"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-semibold mb-2 text-gray-800">Caractéristiques</h2>
+                            <p class="text-gray-700">
+                                Les volcans effusifs, surnommés "volcans rouges", se distinguent par des éruptions relativement calmes. Leur magma est très fluide (pauvre en silice), ce qui permet aux gaz de s'échapper facilement sans provoquer de fortes explosions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Key Features -->
+                <div class="bg-white rounded-lg p-5 shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Caractéristiques principales</h3>
+                    <div class="space-y-3">
+                        <div class="feature-item flex items-start">
+                            <div class="text-red-500 mr-3 mt-1">
+                                <i class="fas fa-water"></i>
+                            </div>
+                            <p class="text-gray-700">La lave s'écoule en longues coulées, parfois sur plusieurs kilomètres, comme une rivière de feu</p>
+                        </div>
+                        <div class="feature-item flex items-start">
+                            <div class="text-red-500 mr-3 mt-1">
+                                <i class="fas fa-mountain"></i>
+                            </div>
+                            <p class="text-gray-700">Forme de "bouclier" avec des pentes douces, car la lave très fluide s'étale largement avant de se solidifier</p>
+                        </div>
+                        <div class="feature-item flex items-start">
+                            <div class="text-red-500 mr-3 mt-1">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <p class="text-gray-700">Éruptions lentes et prévisibles, ce qui permet aux populations d'évacuer à temps</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column - Image and Examples -->
+            <div class="space-y-6">
+                <!-- Image -->
+                <div class="image-container shadow-lg h-64">
+                    <img alt="Coulée de lave fluide" class="w-full h-full object-cover" src="https://picture-search.skywork.ai/aippt/image/sheet/ba0c79535830862022d2bd9b0ef0eebe.jpg">
+                    <div class="absolute bottom-2 left-3 text-white text-sm bg-black bg-opacity-50 px-2 py-1 rounded">
+                        Une coulée de lave fluide en action
+                    </div>
+                </div>
+                
+                <!-- Examples -->
+                <div class="bg-white rounded-lg p-5 shadow-md">
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Exemples célèbres</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-red-50 p-3 rounded-md">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-map-marker-alt text-red-500 mr-2"></i>
+                                <h4 class="font-semibold">Piton de la Fournaise</h4>
+                            </div>
+                            <p class="text-sm text-gray-700">La Réunion</p>
+                        </div>
+                        <div class="bg-red-50 p-3 rounded-md">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-map-marker-alt text-red-500 mr-2"></i>
+                                <h4 class="font-semibold">Kilauea</h4>
+                            </div>
+                            <p class="text-sm text-gray-700">Hawaï, États-Unis</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Danger Level -->
+                <div class="bg-yellow-50 rounded-lg p-4 shadow-md border-l-4 border-yellow-400">
+                    <div class="flex items-center">
+                        <div class="text-yellow-500 text-2xl mr-3">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <p class="text-gray-700">
+                            <span class="font-semibold">Niveau de danger :</span> Moins dangereux en termes de pertes humaines directes, car les coulées de lave sont lentes et prévisibles, permettant une évacuation timely.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Les volcans explosifs (gris) -->
+    <div class="slide bg-gray-50" id="slide7">
+        <div class="title-bar py-4 px-10 text-white">
+            <h1 class="text-3xl font-bold">Les volcans explosifs (gris)</h1>
+        </div>
+        
+        <div class="grid grid-cols-5 gap-6 p-8">
+            <!-- Left Column - Information -->
+            <div class="col-span-3">
+                <!-- Main Characteristics -->
+                <div class="bg-white rounded-lg p-6 shadow-md mb-6">
+                    <h2 class="text-2xl font-semibold mb-4 text-gray-800 flex items-center">
+                        <i class="fas fa-exclamation-triangle text-yellow-600 mr-3"></i>
+                        Caractéristiques principales
+                    </h2>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-gray-600 mt-1 mr-3"></i>
+                            <p class="text-gray-700">Magma <span class="font-bold text-gray-800">visqueux</span> (riche en silice) qui retient les gaz sous une forte pression</p>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-gray-600 mt-1 mr-3"></i>
+                            <p class="text-gray-700">Éruptions <span class="font-bold text-gray-800">violentes et imprévisibles</span> lorsque la pression devient trop importante</p>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-gray-600 mt-1 mr-3"></i>
+                            <p class="text-gray-700">Projettent des <span class="font-bold text-gray-800">cendres, des roches et des gaz toxiques</span> à haute altitude</p>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-gray-600 mt-1 mr-3"></i>
+                            <p class="text-gray-700">Forme <span class="font-bold text-gray-800">conique et pointue</span> (stratovolcan) accumulée des matériaux éjectés</p>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Examples -->
+                <div class="bg-white rounded-lg p-6 shadow-md">
+                    <h2 class="text-2xl font-semibold mb-4 text-gray-800 flex items-center">
+                        <i class="fas fa-map-marker-alt text-red-600 mr-3"></i>
+                        Exemples célèbres
+                    </h2>
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="feature-item bg-gray-100 rounded p-3 text-center">
+                            <i class="fas fa-mountain text-gray-700 text-2xl mb-2"></i>
+                            <p class="font-semibold text-gray-800">Le Vésuve</p>
+                            <p class="text-sm text-gray-600">Italie</p>
+                        </div>
+                        <div class="feature-item bg-gray-100 rounded p-3 text-center">
+                            <i class="fas fa-mountain text-gray-700 text-2xl mb-2"></i>
+                            <p class="font-semibold text-gray-800">Mount Saint Helens</p>
+                            <p class="text-sm text-gray-600">États-Unis</p>
+                        </div>
+                        <div class="feature-item bg-gray-100 rounded p-3 text-center">
+                            <i class="fas fa-mountain text-gray-700 text-2xl mb-2"></i>
+                            <p class="font-semibold text-gray-800">Montagne Pelée</p>
+                            <p class="text-sm text-gray-600">Martinique</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column - Image and Dangers -->
+            <div class="col-span-2">
+                <!-- Image -->
+                <div class="mb-6 rounded-lg overflow-hidden shadow-lg">
+                    <img alt="Éruption volcanique explosive" class="w-full h-64 object-cover" src="https://picture-search.skywork.ai/aippt/image/sheet/1b351dc30e26ec02f7cda85e2794d357.jpg">
+                </div>
+                
+                <!-- Dangers -->
+                <div class="bg-gray-800 rounded-lg p-5 shadow-md">
+                    <h2 class="text-2xl font-semibold mb-3 text-white flex items-center">
+                        <i class="fas fa-radiation text-yellow-400 mr-3"></i>
+                        Dangers associés
+                    </h2>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="danger-tag bg-red-600 text-white rounded px-3 py-2 text-sm flex items-center">
+                            <i class="fas fa-fire-alt mr-2"></i>
+                            <span>Nuées ardentes</span>
+                        </div>
+                        <div class="danger-tag bg-yellow-600 text-white rounded px-3 py-2 text-sm flex items-center">
+                            <i class="fas fa-cloud-showers-heavy mr-2"></i>
+                            <span>Lahars</span>
+                        </div>
+                        <div class="danger-tag bg-gray-600 text-white rounded px-3 py-2 text-sm flex items-center">
+                            <i class="fas fa-smog mr-2"></i>
+                            <span>Panaches de cendres</span>
+                        </div>
+                        <div class="danger-tag bg-blue-600 text-white rounded px-3 py-2 text-sm flex items-center">
+                            <i class="fas fa-wind mr-2"></i>
+                            <span>Gaz toxiques</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Comparaison des types de volcans -->
+    <div class="slide bg-gray-50" id="slide8">
+        <div class="title-bar py-4 px-10 text-white">
+            <h1 class="text-3xl font-bold">Comparaison des types de volcans</h1>
+        </div>
+        
+        <div class="p-8">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <table class="w-full comparison-table">
+                    <thead>
+                        <tr class="bg-gray-100">
+                            <th class="text-left w-1/5">Caractéristique</th>
+                            <th class="text-left w-2/5">
+                                <div class="flex items-center">
+                                    <i class="fas fa-fire-alt text-rouges mr-2"></i>
+                                    <span class="font-bold text-rouges">Volcans Effusifs (Rouges)</span>
+                                </div>
+                            </th>
+                            <th class="text-left w-2/5">
+                                <div class="flex items-center">
+                                    <i class="fas fa-bomb text-gris mr-2"></i>
+                                    <span class="font-bold text-gris">Volcans Explosifs (Gris)</span>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Magma -->
+                        <tr>
+                            <td class="font-semibold">Magma</td>
+                            <td class="rouges">
+                                <div class="flex items-start">
+                                    <i class="fas fa-water effusif-icon mt-1 mr-2"></i>
+                                    <span>Fluide, pauvre en silice, gaz s'échappent facilement</span>
+                                </div>
+                            </td>
+                            <td class="gris">
+                                <div class="flex items-start">
+                                    <i class="fas fa-cookie explosif-icon mt-1 mr-2"></i>
+                                    <span>Visqueux, riche en silice, gaz retenus (forte pression)</span>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <!-- Éruptions -->
+                        <tr>
+                            <td class="font-semibold">Éruptions</td>
+                            <td class="rouges">
+                                <div class="flex items-start">
+                                    <i class="fas fa-wind effusif-icon mt-1 mr-2"></i>
+                                    <span>Calmes, coulées de lave abondantes et lentes</span>
+                                </div>
+                            </td>
+                            <td class="gris">
+                                <div class="flex items-start">
+                                    <i class="fas fa-bolt explosif-icon mt-1 mr-2"></i>
+                                    <span>Violentes, explosives, projections de cendres et roches</span>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <!-- Forme -->
+                        <tr>
+                            <td class="font-semibold">Forme</td>
+                            <td class="rouges">
+                                <div class="flex items-start">
+                                    <i class="fas fa-shield-alt effusif-icon mt-1 mr-2"></i>
+                                    <span>Bouclier (pentes douces)</span>
+                                </div>
+                            </td>
+                            <td class="gris">
+                                <div class="flex items-start">
+                                    <i class="fas fa-mountain explosif-icon mt-1 mr-2"></i>
+                                    <span>Cône (stratovolcan, pentes raides)</span>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <!-- Dangerosité -->
+                        <tr>
+                            <td class="font-semibold">Dangerosité</td>
+                            <td class="rouges">
+                                <div class="flex items-start">
+                                    <i class="fas fa-house-damage effusif-icon mt-1 mr-2"></i>
+                                    <span>Destruction par coulées de lave (lentes)</span>
+                                </div>
+                            </td>
+                            <td class="gris">
+                                <div class="flex items-start">
+                                    <i class="fas fa-skull explosif-icon mt-1 mr-2"></i>
+                                    <span>Explosions, nuées ardentes, lahars, panaches de cendres (rapides et dévastateurs)</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-6 bg-gray-100 rounded-lg p-4 shadow-inner">
+                <div class="flex items-center">
+                    <i class="fas fa-lightbulb text-yellow-500 text-2xl mr-3"></i>
+                    <p class="text-gray-700">
+                        <span class="font-semibold">Exemples :</span> 
+                        Effusifs : Piton de la Fournaise à La Réunion, Kilauea à Hawaï
+                        • 
+                        Explosifs : Vésuve en Italie, Mont Saint Helens aux États-Unis
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Volcans célèbres dans le monde -->
+    <div class="slide bg-gray-50" id="slide9">
+        <div class="title-bar py-3 px-10 text-white">
+            <h1 class="text-3xl font-bold">Volcans célèbres dans le monde</h1>
+        </div>
+        
+        <div class="p-4">
+            <div class="grid grid-cols-2 gap-4">
+                <!-- Le Vésuve -->
+                <div class="volcano-card bg-white rounded-lg shadow-md overflow-hidden border-t-4 border-red-600">
+                    <div class="p-3">
+                        <div class="flex items-center mb-2">
+                            <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center mr-3">
+                                <i class="fas fa-mountain text-red-600 text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-semibold text-gray-800">Le Vésuve</h2>
+                        </div>
+                        <div class="flex">
+                            <div class="w-1/2 pr-3">
+                                <img alt="Le Vésuve" class="w-full h-36 object-cover rounded-md mb-2" src="https://picture-search.skywork.ai/aippt/image/sheet/6520a8a2197ff865ad0a038b006ce8e7.jpg">
+                                <div class="text-sm text-gray-500 italic text-center">Le Vésuve sur la Baie de Naples</div>
+                            </div>
+                            <div class="w-1/2">
+                                <ul class="space-y-1">
+                                    <li class="fact-item">
+                                        <i class="fas fa-map-marker-alt text-red-500"></i>
+                                        <span class="text-gray-700"><strong>Localisation</strong> : Italie, près de Naples</span>
+                                    </li>
+                                    <li class="fact-item">
+                                        <i class="fas fa-history text-red-500"></i>
+                                        <span class="text-gray-700"><strong>Éruption célèbre</strong> : En 79 après J.-C. ensevelissant Pompéi</span>
+                                    </li>
+                                    <li class="fact-item">
+                                        <i class="fas fa-exclamation-triangle text-red-500"></i>
+                                        <span class="text-gray-700"><strong>Danger</strong> : Volcan dangereux en raison de la densité de population</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Le Kilauea -->
+                <div class="volcano-card bg-white rounded-lg shadow-md overflow-hidden border-t-4 border-orange-500">
+                    <div class="p-3">
+                        <div class="flex items-center mb-2">
+                            <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center mr-3">
+                                <i class="fas fa-fire text-orange-500 text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-semibold text-gray-800">Le Kilauea</h2>
+                        </div>
+                        <div class="flex">
+                            <div class="w-1/2 pr-3">
+                                <div class="bg-orange-50 rounded-md p-3 h-36 flex items-center justify-center">
+                                    <i class="fas fa-water text-orange-500 text-6xl"></i>
+                                </div>
+                                <div class="text-sm text-gray-500 italic text-center">Lave fluides au Kilauea</div>
+                            </div>
+                            <div class="w-1/2">
+                                <ul class="space-y-1">
+                                    <li class="fact-item">
+                                        <i class="fas fa-map-marker-alt text-orange-500"></i>
+                                        <span class="text-gray-700"><strong>Localisation</strong> : Hawaï, États-Unis</span>
+                                    </li>
+                                    <li class="fact-item">
+                                        <i class="fas fa-star text-orange-500"></i>
+                                        <span class="text-gray-700"><strong>Actif</strong> : Un des volcans les plus actifs du monde</span>
+                                    </li>
+                                    <li class="fact-item">
+                                        <i class="fas fa-cloud text-orange-500"></i>
+                                        <span class="text-gray-700"><strong>Type</strong> : Volcan effusif avec fontaines de lave</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- L'Etna -->
+                <div class="volcano-card bg-white rounded-lg shadow-md overflow-hidden border-t-4 border-yellow-600">
+                    <div class="p-3">
+                        <div class="flex items-center mb-2">
+                            <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center mr-3">
+                                <i class="fas fa-mountain text-yellow-600 text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-semibold text-gray-800">L'Etna</h2>
+                        </div>
+                        <div class="flex">
+                            <div class="w-1/2 pr-3">
+                                <div class="bg-yellow-50 rounded-md p-3 h-36 flex items-center justify-center">
+                                    <i class="fas fa-wine-glass-alt text-yellow-600 text-5xl"></i>
+                                </div>
+                                <div class="text-sm text-gray-500 italic text-center">Pentes fertiles de l'Etna</div>
+                            </div>
+                            <div class="w-1/2">
+                                <ul class="space-y-1">
+                                    <li class="fact-item">
+                                        <i class="fas fa-map-marker-alt text-yellow-600"></i>
+                                        <span class="text-gray-700"><strong>Localisation</strong> : Sicile, Italie</span>
+                                    </li>
+                                    <li class="fact-item">
+                                        <i class="fas fa-mountain text-yellow-600"></i>
+                                        <span class="text-gray-700"><strong>Hauteur</strong> : Plus haut volcan actif d'Europe</span>
+                                    </li>
+                                    <li class="fact-item">
+                                        <i class="fas fa-sync-alt text-yellow-600"></i>
+                                        <span class="text-gray-700"><strong>Caractère</strong> : Éruptions fréquentes, effusives et explosives</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- L'Eyjafjallajökull -->
+                <div class="volcano-card bg-white rounded-lg shadow-md overflow-hidden border-t-4 border-blue-500">
+                    <div class="p-3">
+                        <div class="flex items-center mb-2">
+                            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                <i class="fas fa-cloud text-blue-500 text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-semibold text-gray-800">L'Eyjafjallajökull</h2>
+                        </div>
+                        <div class="flex">
+                            <div class="w-1/2 pr-3">
+                                <img alt="L'Eyjafjallajökull" class="w-full h-36 object-cover rounded-md mb-2" src="https://picture-search.skywork.ai/aippt/image/sheet/2263b91a40be43192564bcda29b777d1.jpg">
+                                <div class="text-sm text-gray-500 italic text-center">Nuage de cendres de l'Eyjafjallajökull en 2010</div>
+                            </div>
+                            <div class="w-1/2">
+                                <ul class="space-y-1">
+                                    <li class="fact-item">
+                                        <i class="fas fa-map-marker-alt text-blue-500"></i>
+                                        <span class="text-gray-700"><strong>Localisation</strong> : Islande</span>
+                                    </li>
+                                    <li class="fact-item">
+                                        <i class="fas fa-calendar-alt text-blue-500"></i>
+                                        <span class="text-gray-700"><strong>Éruption célèbre</strong> : 2010, éruption explosive paralysant le trafic européen</span>
+                                    </li>
+                                    <li class="fact-item">
+                                        <i class="fas fa-water text-blue-500"></i>
+                                        <span class="text-gray-700"><strong>Caractère</strong> : Recouvert d'un glacier, actif sur la dorsale médio-atlantique</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Dangers et surveillance volcanique -->
+    <div class="slide bg-gray-50" id="slide10">
+        <div class="title-bar py-4 px-10 text-white">
+            <h1 class="text-3xl font-bold">Dangers et surveillance volcanique</h1>
+        </div>
+        
+        <div class="p-8">
+            <div class="grid grid-cols-2 gap-8">
+                <!-- Dangers Section -->
+                <div>
+                    <h2 class="text-2xl font-semibold mb-4 text-gray-800 flex items-center">
+                        <i class="fas fa-exclamation-triangle text-yellow-500 mr-3"></i>
+                        Principaux dangers volcaniques
+                    </h2>
+                    <div class="space-y-3">
+                        <!-- Danger 1 -->
+                        <div class="danger-card bg-white rounded-lg p-3 shadow-md border-l-4 border-red-500 flex items-start">
+                            <div class="icon-container bg-red-100 rounded-full mr-3 flex-shrink-0">
+                                <i class="fas fa-fire text-red-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-red-600">Coulées de lave</h3>
+                                <p class="text-gray-700 text-sm">Détruisent tout sur leur passage, mais sont généralement lentes, permettant l'évacuation.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Danger 2 -->
+                        <div class="danger-card bg-white rounded-lg p-3 shadow-md border-l-4 border-orange-500 flex items-start">
+                            <div class="icon-container bg-orange-100 rounded-full mr-3 flex-shrink-0">
+                                <i class="fas fa-wind text-orange-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-orange-600">Nuées ardentes</h3>
+                                <p class="text-gray-700 text-sm">Mélanges de gaz chauds, de cendres et de roches à haute vitesse (jusqu'à 600°C).</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Danger 3 -->
+                        <div class="danger-card bg-white rounded-lg p-3 shadow-md border-l-4 border-gray-500 flex items-start">
+                            <div class="icon-container bg-gray-100 rounded-full mr-3 flex-shrink-0">
+                                <i class="fas fa-cloud text-gray-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-600">Cendres volcaniques</h3>
+                                <p class="text-gray-700 text-sm">Recouvrent des régions entières, détruisent les cultures, effondrent les toits.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Danger 4 -->
+                        <div class="danger-card bg-white rounded-lg p-3 shadow-md border-l-4 border-yellow-500 flex items-start">
+                            <div class="icon-container bg-yellow-100 rounded-full mr-3 flex-shrink-0">
+                                <i class="fas fa-water text-yellow-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-yellow-600">Lahars</h3>
+                                <p class="text-gray-700 text-sm">Coulées de boue dévastatrices formées par le mélange de cendres et d'eau.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Surveillance Section -->
+                <div>
+                    <h2 class="text-2xl font-semibold mb-4 text-gray-800 flex items-center">
+                        <i class="fas fa-search text-blue-500 mr-3"></i>
+                        Surveillance volcanique
+                    </h2>
+                    <div class="bg-white rounded-lg p-5 shadow-md mb-4">
+                        <p class="text-gray-700 mb-4">
+                            Les scientifiques surveillent constamment les volcans actifs pour protéger les populations.
+                        </p>
+                        <div class="grid grid-cols-3 gap-3 mt-4">
+                            <!-- Monitoring Method 1 -->
+                            <div class="monitoring-card bg-blue-50 rounded-lg p-3 text-center">
+                                <div class="text-blue-600 text-3xl mb-2">
+                                    <i class="fas fa-bomb"></i>
+                                </div>
+                                <h3 class="text-md font-semibold text-blue-700">Tremblements de terre</h3>
+                                <p class="text-xs text-gray-600">Détectent le mouvement du magma</p>
+                            </div>
+                            
+                            <!-- Monitoring Method 2 -->
+                            <div class="monitoring-card bg-green-50 rounded-lg p-3 text-center">
+                                <div class="text-green-600 text-3xl mb-2">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                                <h3 class="text-md font-semibold text-green-700">Gonflement</h3>
+                                <p class="text-xs text-gray-600">Signe d'accumulation de magma</p>
+                            </div>
+                            
+                            <!-- Monitoring Method 3 -->
+                            <div class="monitoring-card bg-purple-50 rounded-lg p-3 text-center">
+                                <div class="text-purple-600 text-3xl mb-2">
+                                    <i class="fas fa-smog"></i>
+                                </div>
+                                <h3 class="text-md font-semibold text-purple-700">Émissions de gaz</h3>
+                                <p class="text-xs text-gray-600">Augmentation indique une activité</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Protection Message -->
+                    <div class="bg-gray-100 rounded-lg p-4 border-l-4 border-blue-500">
+                        <div class="flex items-center">
+                            <div class="text-blue-500 text-3xl mr-4">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-blue-700">Protection des populations</h3>
+                                <p class="text-gray-700 text-sm">
+                                    La volcanologie vise à prévoir les éruptions pour protéger les populations.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Les bienfaits des volcans -->
+    <div class="slide bg-gray-50" id="slide11">
+        <div class="title-bar py-4 px-10 text-white">
+            <h1 class="text-3xl font-bold">Les bienfaits des volcans</h1>
+        </div>
+        
+        <div class="p-8">
+            <div class="grid grid-cols-3 gap-6">
+                <!-- Fertile Soils -->
+                <div class="benefit-card bg-white rounded-lg p-5 shadow-md border-t-4 border-green-500">
+                    <div class="flex flex-col items-center mb-4">
+                        <div class="icon-container bg-green-100 mb-3">
+                            <i class="fas fa-seedling text-green-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-green-700">Sols fertiles</h3>
+                    </div>
+                    <p class="text-gray-700 text-center">
+                        Les cendres et roches volcaniques sont riches en minéraux et enrichissent les sols, les rendant très fertiles et propices à l'agriculture.
+                    </p>
+                </div>
+                
+                <!-- Geothermal Energy -->
+                <div class="benefit-card bg-white rounded-lg p-5 shadow-md border-t-4 border-orange-500">
+                    <div class="flex flex-col items-center mb-4">
+                        <div class="icon-container bg-orange-100 mb-3">
+                            <i class="fas fa-bolt text-orange-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-orange-700">Énergie géothermique</h3>
+                    </div>
+                    <p class="text-gray-700 text-center">
+                        La chaleur interne de la Terre, présente dans les régions volcaniques, peut être exploitée pour produire de l'électricité ou chauffer des habitations et des serres.
+                    </p>
+                </div>
+                
+                <!-- Construction Materials -->
+                <div class="benefit-card bg-white rounded-lg p-5 shadow-md border-t-4 border-gray-500">
+                    <div class="flex flex-col items-center mb-4">
+                        <div class="icon-container bg-gray-100 mb-3">
+                            <i class="fas fa-building text-gray-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-700">Matériaux de construction</h3>
+                    </div>
+                    <p class="text-gray-700 text-center">
+                        Les roches volcaniques sont utilisées comme matériaux de construction.
+                    </p>
+                </div>
+                
+                <!-- Tourism and Thermalism -->
+                <div class="benefit-card bg-white rounded-lg p-5 shadow-md border-t-4 border-blue-500">
+                    <div class="flex flex-col items-center mb-4">
+                        <div class="icon-container bg-blue-100 mb-3">
+                            <i class="fas fa-umbrella-beach text-blue-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-700">Tourisme et thermalisme</h3>
+                    </div>
+                    <p class="text-gray-700 text-center">
+                        Les paysages volcaniques spectaculaires attirent de nombreux touristes, et les sources chaudes (thermes) sont exploitées pour le bien-être.
+                    </p>
+                </div>
+                
+                <!-- Formation of Islands and Continents -->
+                <div class="benefit-card bg-white rounded-lg p-5 shadow-md border-t-4 border-yellow-500">
+                    <div class="flex flex-col items-center mb-4">
+                        <div class="icon-container bg-yellow-100 mb-3">
+                            <i class="fas fa-globe-americas text-yellow-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-yellow-700">Formation d'îles et de continents</h3>
+                    </div>
+                    <p class="text-gray-700 text-center">
+                        Le volcanisme a joué un rôle crucial dans la formation de la Terre et continue de la façonner, créant de nouvelles terres et îles.
+                    </p>
+                </div>
+                
+                <!-- Fun Fact -->
+                <div class="benefit-card bg-white rounded-lg p-5 shadow-md border-t-4 border-purple-500">
+                    <div class="flex flex-col items-center mb-4">
+                        <div class="icon-container bg-purple-100 mb-3">
+                            <i class="fas fa-lightbulb text-purple-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-purple-700">Curiosité</h3>
+                    </div>
+                    <p class="text-gray-700 text-center">
+                        La majorité des volcans mondial se trouvent dans la Ceinture de Feu du Pacifique, une région volcaniquement active qui entoure l'océan Pacifique.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: Ce qu'il faut retenir -->
+    <div class="slide bg-gray-50" id="slide12">
+        <div class="title-bar py-4 px-10 text-white">
+            <h1 class="text-3xl font-bold">Ce qu'il faut retenir</h1>
+        </div>
+        
+        <div class="p-8 grid grid-cols-2 gap-8">
+            <!-- Summary Section -->
+            <div class="bg-white rounded-lg p-6 shadow-md border-l-4 border-orange-500">
+                <h2 class="text-2xl font-semibold mb-4 text-gray-800 flex items-center">
+                    <i class="fas fa-lightbulb text-orange-500 mr-3"></i>Résumé des points essentiels
+                </h2>
+                <div class="space-y-3">
+                    <div class="summary-item flex items-start">
+                        <i class="fas fa-mountain text-orange-500 mt-1 mr-3"></i>
+                        <p class="text-gray-700">
+                            <span class="font-semibold">Volcan</span> : Ouverture dans la croûte terrestre par laquelle s'échappent des matériaux chauds de l'intérieur de la Terre.
+                        </p>
+                    </div>
+                    <div class="summary-item flex items-start">
+                        <i class="fas fa-fire text-orange-500 mt-1 mr-3"></i>
+                        <p class="text-gray-700">
+                            <span class="font-semibold">Magma</span> : Roche en fusion sous la Terre, contient des gaz dissous. <span class="font-semibold">Lave</span> : Magma à la surface, gaz perdus.
+                        </p>
+                    </div>
+                    <div class="summary-item flex items-start">
+                        <i class="fas fa-chart-bar text-orange-500 mt-1 mr-3"></i>
+                        <p class="text-gray-700">
+                            <span class="font-semibold">Types de volcans</span> : 
+                            </p><ul class="list-disc ml-5 mt-1">
+                                <li><span class="font-semibold text-red-600">Effusifs (rouges)</span> : Laves fluides, éruptions calmes</li>
+                                <li><span class="font-semibold text-gray-700">Explosifs (gris)</span> : Laves visqueuses, éruptions violentes</li>
+                            </ul>
+                        <p></p>
+                    </div>
+                    <div class="summary-item flex items-start">
+                        <i class="fas fa-globe-americas text-orange-500 mt-1 mr-3"></i>
+                        <p class="text-gray-700">
+                            <span class="font-semibold">Formation</span> : Zones de subduction, divergence, ou points chauds au milieu des plaques.
+                        </p>
+                    </div>
+                    <div class="summary-item flex items-start">
+                        <i class="fas fa-balance-scale text-orange-500 mt-1 mr-3"></i>
+                        <p class="text-gray-700">
+                            <span class="font-semibold">Risques et bénéfices</span> : Dangers (nuées ardentes, cendres) mais aussi bénéfices (sols fertiles, énergie géothermique).
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quiz Section -->
+            <div class="bg-white rounded-lg p-6 shadow-md border-l-4 border-yellow-500">
+                <h2 class="text-2xl font-semibold mb-4 text-gray-800 flex items-center">
+                    <i class="fas fa-question-circle text-yellow-500 mr-3"></i>Quiz rapide
+                </h2>
+                <div class="space-y-5">
+                    <div class="quiz-item">
+                        <p class="text-gray-800 font-semibold mb-2">1. Quelle est la différence principale entre le magma et la lave ?</p>
+                        <div class="bg-gray-100 p-3 rounded-md">
+                            <p class="text-gray-600 italic">Réponse : Le magma est la roche en fusion sous la Terre, tandis que la lave est ce même magma une fois qu'il a atteint la surface.</p>
+                        </div>
+                    </div>
+                    <div class="quiz-item">
+                        <p class="text-gray-800 font-semibold mb-2">2. Cite un exemple de volcan effusif et un exemple de volcan explosif.</p>
+                        <div class="bg-gray-100 p-3 rounded-md">
+                            <p class="text-gray-600 italic">Réponses : Kilauea (effusif) et Vésuve (explosif).</p>
+                        </div>
+                    </div>
+                    <div class="quiz-item">
+                        <p class="text-gray-800 font-semibold mb-2">3. Où se situent la majorité des volcans sur Terre ?</p>
+                        <div class="bg-gray-100 p-3 rounded-md">
+                            <p class="text-gray-600 italic">Réponse : La majorité des volcans se situent aux frontières des plaques tectoniques.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation en bas -->
+    <div class="navigation">
+        <div class="nav-btn" id="prev-btn">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+        <div class="nav-btn" id="next-btn">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+    </div>
+    
+    <!-- Indicateur de diapositive en bas -->
+    <div class="slide-indicator">
+        <span id="current-slide">1</span> / <span id="total-slides">12</span>
+    </div>
+
+    <script>
+        // Navigation logic
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+        
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const topPrevBtn = document.getElementById('top-prev-btn');
+        const topNextBtn = document.getElementById('top-next-btn');
+        const currentSlideElement = document.getElementById('current-slide');
+        const topCurrentSlideElement = document.getElementById('top-current-slide');
+        const totalSlidesElement = document.getElementById('total-slides');
+        const topTotalSlidesElement = document.getElementById('top-total-slides');
+        const slideDotsContainer = document.getElementById('slide-dots');
+        
+        // Set total slides
+        totalSlidesElement.textContent = totalSlides;
+        topTotalSlidesElement.textContent = totalSlides;
+        
+        // Create slide dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'slide-dot';
+            if (i === 0) dot.classList.add('active');
+            dot.setAttribute('data-slide', i);
+            dot.addEventListener('click', () => {
+                currentSlide = i;
+                showSlide(currentSlide);
+            });
+            slideDotsContainer.appendChild(dot);
+        }
+        
+        // Function to show a specific slide
+        function showSlide(index) {
+            // Hide all slides
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Show the selected slide
+            slides[index].classList.add('active');
+            
+            // Update current slide indicator
+            currentSlideElement.textContent = index + 1;
+            topCurrentSlideElement.textContent = index + 1;
+            
+            // Update button states
+            prevBtn.style.opacity = index === 0 ? '0.5' : '1';
+            nextBtn.style.opacity = index === totalSlides - 1 ? '0.5' : '1';
+            topPrevBtn.style.opacity = index === 0 ? '0.5' : '1';
+            topNextBtn.style.opacity = index === totalSlides - 1 ? '0.5' : '1';
+            
+            // Update slide dots
+            document.querySelectorAll('.slide-dot').forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+        
+        // Next slide
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+        
+        // Previous slide
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+        
+        // Bottom navigation
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+        
+        // Top navigation
+        topNextBtn.addEventListener('click', nextSlide);
+        topPrevBtn.addEventListener('click', prevSlide);
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'ArrowDown') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                prevSlide();
+            }
+        });
+        
+        // Initialize
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
